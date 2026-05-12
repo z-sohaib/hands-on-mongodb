@@ -1,12 +1,18 @@
 import express from "express";
 import cors from "cors";
+import connectDB from "./app/config/db.js";
 import coursesRouter from "./app/routers/courses.router.js";
+import lessonsRouter from "./app/routers/lessons.router.js";
 
 const app = express();
 
 app.use(cors());
+app.use(express.json());
+
+connectDB();
 
 app.use("/courses", coursesRouter);
+app.use("/lessons", lessonsRouter);
 
 app.get("/", (req, res) => {
   res.send("Hello World!");

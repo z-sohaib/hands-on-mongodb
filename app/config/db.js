@@ -1,22 +1,19 @@
-import mongodb from "mongodb";
+import mongoose from "mongoose";
 import dotenv from "dotenv";
 
 dotenv.config();
 
 const uri = process.env.DB_URI;
 
-const client = new mongodb.MongoClient(uri);
-
-async function connect() {
-  await client.connect();
+function connectDB() {
+  mongoose
+    .connect(uri)
+    .then(() => {
+      console.log("Connected to MongoDB");
+    })
+    .catch((err) => {
+      console.error("Error connecting to MongoDB:", err);
+    });
 }
 
-connect()
-  .then(() => {
-    console.log("Connected to MongoDB");
-  })
-  .catch((err) => {
-    console.error("Failed to connect to MongoDB", err);
-  });
-
-export default client;
+export default connectDB;
